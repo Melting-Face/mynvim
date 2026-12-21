@@ -368,6 +368,8 @@ jdtls는 1.62부터 Java 25가 있어야 실행됩니다(그 전에는 Java 21).
     - Windows: `Get-ChildItem 'C:\Program Files\Eclipse Adoptium'`로 JDK 25 폴더 이름을 확인한 뒤 `[Environment]::SetEnvironmentVariable('JAVA_HOME', '<JDK 25 폴더>', 'User')`로 바꾸고 새 PowerShell 창을 엽니다.
 3. Neovim을 다시 시작합니다. Java 버전은 Neovim을 켠 뒤 처음 Java 파일을 열 때 한 번만 확인합니다.
 
+`:MasonInstall jdtls`가 `wget failed with exit code 8`로 실패하던 문제는 임시 정의로 막아 두었습니다. mason 공식 레지스트리의 jdtls 1.64.0 정의가 지워진 snapshot 파일(404)을 가리켜서, `lua/configs/mason_registry/`에 milestone 파일을 받는 정의를 두고 공식 레지스트리보다 먼저 읽게 했습니다. 공식 수정([mason-registry PR #18478](https://github.com/mason-org/mason-registry/pull/18478))이 반영되면 이 디렉터리와 `lua/plugins/lsp.lua`의 `registries` 설정을 지웁니다.
+
 ### Windows에서 nvim-spectre 치환이 제한됨
 
 nvim-spectre의 치환은 GNU `sed`를 씁니다. Windows 네이티브에는 없으므로 검색은 되지만 치환 기능이 제한됩니다.

@@ -6,6 +6,10 @@ return {
   {
     "mason-org/mason.nvim",
     config = true,
+    opts = {
+      -- 덮어쓰기 레지스트리(configs.mason_registry)를 먼저 두어 공식 정의가 깨진 패키지만 바꿔 쓴다
+      registries = { "lua:configs.mason_registry", "github:mason-org/mason-registry" },
+    },
   },
   -- null_ls
   {
