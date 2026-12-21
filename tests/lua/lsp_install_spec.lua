@@ -34,8 +34,14 @@ assert(
   vim.tbl_contains(opts_of(ui["mason-org/mason-lspconfig.nvim"]).ensure_installed, "lua_ls"),
   "일반 실행인데 lua_ls가 목록에 없음"
 )
-assert(
-  opts_of(ui["jay-babu/mason-null-ls.nvim"]).automatic_installation == true,
-  "일반 실행인데 포매터 자동 설치가 꺼져 있음"
-)
+-- gitsigns(플러그인 기반 code action)와 xmllint(시스템 libxml2)는 mason 패키지가 아니므로
+-- 자동 설치에서 빼야 시작할 때마다 "Cannot find package" 오류가 나지 않는다
+local auto_install = opts_of(ui["jay-babu/mason-null-ls.nvim"]).automatic_installation
+assert(type(auto_install) == "table", "일반 실행인데 포매터 자동 설치가 꺼져 있음")
+for _, name in ipairs({ "gitsigns", "xmllint" }) do
+  assert(
+    vim.tbl_contains(auto_install.exclude or {}, name),
+    name .. "는 mason 패키지가 아닌데 자동 설치 제외 목록에 없음"
+  )
+end
 os.exit(0)

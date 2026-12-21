@@ -50,7 +50,8 @@ return {
     },
     opts = {
       -- headless(설치 스크립트, CI)에서는 설치를 시작하지 않는다 (+qa로 끊기면 mason이 반쪽 설치를 설치됨으로 봄)
-      automatic_installation = #vim.api.nvim_list_uis() > 0,
+      -- gitsigns(gitsigns.nvim 플러그인 기반)와 xmllint(시스템 libxml2)는 mason 패키지가 아니라 제외한다
+      automatic_installation = #vim.api.nvim_list_uis() > 0 and { exclude = { "gitsigns", "xmllint" } } or false,
     },
   },
   -- nvim-jdtls
